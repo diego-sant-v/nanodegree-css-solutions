@@ -1,0 +1,19 @@
+@use '../utils/variables' as *;
+
+.footer {
+  background-color: $color-footer-bg;
+  color: $color-footer-text;
+  padding: 2rem 1.25rem;
+  text-align: center;
+
+  &__container {
+    max-width: $max-width;
+    margin: 0 auto;
+  }
+
+  &__text {
+    color: $color-footer-text;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+}

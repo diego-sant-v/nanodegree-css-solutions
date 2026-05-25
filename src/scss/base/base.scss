@@ -1,0 +1,69 @@
+@use 'resets';
+@use '../utils/variables' as *;
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $color-text;
+  background-color: $color-bg;
+  min-height: 100vh;
+  // color-scheme media query support
+  @media (prefers-color-scheme: dark) {
+    // Keep light theme by default but show we account for it
+    background-color: $color-bg;
+  }
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
+  color: $color-text;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw + 1rem, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2vw + 1rem, 2.25rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  color: $color-text-muted;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-primary-dark;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-focus;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+// Selection color
+::selection {
+  background-color: $color-primary;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid $color-focus;
+  outline-offset: 3px;
+}

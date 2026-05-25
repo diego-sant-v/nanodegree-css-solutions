@@ -1,0 +1,194 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: $header-height;
+  background-color: $color-header-bg;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: height $transition-base, background-color $transition-base, box-shadow $transition-base;
+
+  &--shrunk {
+    height: $header-height-shrunk;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  &__inner {
+    max-width: $max-width;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__logo {
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: $color-primary;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+
+    &:hover {
+      color: $color-primary-dark;
+    }
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: $color-text;
+    border-radius: 6px;
+    transition: background-color $transition-base;
+
+    &:hover {
+      background-color: rgba(10, 102, 194, 0.08);
+    }
+
+    @include respond-up($bp-tablet) {
+      display: none;
+    }
+  }
+
+  &__toggle-icon,
+  &__toggle-icon::before,
+  &__toggle-icon::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 2px;
+    position: relative;
+    transition: transform $transition-base, opacity $transition-base, top $transition-base;
+  }
+
+  &__toggle-icon::before {
+    position: absolute;
+    top: -7px;
+  }
+
+  &__toggle-icon::after {
+    position: absolute;
+    top: 7px;
+  }
+
+  &__toggle[aria-expanded='true'] &__toggle-icon {
+    background-color: transparent;
+  }
+
+  &__toggle[aria-expanded='true'] &__toggle-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  &__toggle[aria-expanded='true'] &__toggle-icon::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+}
+
+.nav {
+  @include respond-down($bp-tablet) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: $color-secondary;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height $transition-base;
+
+    &--open {
+      max-height: 400px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    @include respond-down($bp-tablet) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0.5rem 0;
+    }
+  }
+
+  &__item {
+    @include respond-down($bp-tablet) {
+      border-top: 1px solid #eee;
+
+      &:first-child {
+        border-top: none;
+      }
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    color: $color-text;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: color $transition-base, background-color $transition-base;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-primary;
+    }
+
+    // Underline reveal effect
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.35rem;
+      height: 2px;
+      background-color: $color-primary;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform $transition-base;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    @include respond-down($bp-tablet) {
+      display: flex;
+      width: 100%;
+      padding: 0.875rem 1.25rem;
+
+      &::after {
+        display: none;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background-color: $color-bg-alt;
+      }
+    }
+  }
+}

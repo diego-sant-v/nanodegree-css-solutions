@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Diego Santos | Web Development Portfolio</title>
+  <meta name="description"
+    content="Web development portfolio of Diego Santos featuring recent projects, skills, and contact information.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../dist/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap"
+    rel="stylesheet">
+</head>
+
+<body id="body">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="header" id="site-header">
+    <div class="header__inner">
+      <a href="#body" class="header__logo" aria-label="Diego Santos - Home">DS.</a>
+
+      <button class="header__toggle" type="button" id="nav-toggle" aria-expanded="false"
+        aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="header__toggle-icon" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="#skills">Skills</a></li>
+          <li class="nav__item"><a class="nav__link" href="#latest-projects">Projects</a></li>
+          <li class="nav__item"><a class="nav__link" href="#resume">Resume</a></li>
+          <li class="nav__item"><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="bio" class="bio" aria-labelledby="bio-heading">
+      <div class="bio__container">
+        <img class="bio__photo" src="img/background.jpg"
+          alt="Portrait of Diego Santos, web developer." width="340" height="340">
+
+        <div class="bio__content">
+          <h1 class="bio__heading" id="bio-heading">Diego Santos's Web Development Portfolio</h1>
+          <p class="bio__text">
+            Hi! I'm a front-end web developer passionate about building responsive,
+            accessible, and performant web experiences. I enjoy turning ideas into
+            clean, maintainable code using modern HTML, CSS, and JavaScript.
+          </p>
+          <div class="bio__actions">
+            <a class="button button--primary" href="#latest-projects">View Projects</a>
+            <a class="button button--secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="latest-projects" class="latest-projects" aria-labelledby="latest-projects-heading">
+      <div class="latest-projects__container">
+        <h2 class="latest-projects__heading" id="latest-projects-heading">Latest Projects</h2>
+
+        <ul class="latest-projects__grid">
+          <li>
+            <article class="project-card" aria-labelledby="project-1-title">
+              <div class="project-card__media">
+                <img class="project-card__image" src="img/background.jpg"
+                  alt="Screenshot of the Animal Trading Cards project." width="640" height="400" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title" id="project-1-title">Animal Trading Cards</h3>
+                <p class="project-card__description">
+                  A semantic HTML and CSS project showcasing typography, layout, and
+                  accessible markup.
+                </p>
+                <a class="project-card__link" href="#" aria-label="View Animal Trading Cards project details">
+                  View project
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="project-card" aria-labelledby="project-2-title">
+              <div class="project-card__media">
+                <img class="project-card__image" src="img/background.jpg"
+                  alt="Screenshot of the Interactive Resume project." width="640" height="400" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title" id="project-2-title">Interactive Resume</h3>
+                <p class="project-card__description">
+                  A dynamic resume built with JavaScript that renders work history,
+                  skills, and projects.
+                </p>
+                <a class="project-card__link" href="#" aria-label="View Interactive Resume project details">
+                  View project
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="project-card" aria-labelledby="project-3-title">
+              <div class="project-card__media">
+                <img class="project-card__image" src="img/background.jpg"
+                  alt="Screenshot of the Classic Arcade Game project." width="640" height="400" loading="lazy">
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title" id="project-3-title">Classic Arcade Game</h3>
+                <p class="project-card__description">
+                  A browser-based game built with object-oriented JavaScript and
+                  HTML5 canvas.
+                </p>
+                <a class="project-card__link" href="#" aria-label="View Classic Arcade Game project details">
+                  View project
+                </a>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <div class="latest-projects__actions">
+          <a class="button button--primary" href="#">See All Projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container">
+      <p class="footer__text">&copy; Diego Santos 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('primary-nav');
+
+      function onScroll() {
+        if (window.scrollY > 40) {
+          header.classList.add('header--shrunk');
+        } else {
+          header.classList.remove('header--shrunk');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      toggle.addEventListener('click', function () {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('nav--open', !expanded);
+      });
+
+      nav.querySelectorAll('.nav__link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggle.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('nav--open');
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
